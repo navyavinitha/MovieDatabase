@@ -1,12 +1,12 @@
-import { BrowserRouter, Switch, Route } from "react-router-dom";
+import {BrowserRouter, Switch, Route} from 'react-router-dom'
 
-import Navbar from "./components/Navbar";
-import Popular from "./pages/Popular";
-import TopRated from "./pages/TopRated";
-import Upcoming from "./pages/Upcoming";
-import Search from "./pages/Search";
-import MovieDetails from "./pages/MovieDetails";
-import "./App.css";
+import Navbar from './components/Navbar'
+import Popular from './pages/Popular'
+import TopRated from './pages/TopRated'
+import Upcoming from './pages/Upcoming'
+import Search from './pages/Search'
+import MovieDetails from './pages/MovieDetails'
+import './App.css'
 
 function App() {
   return (
@@ -23,7 +23,7 @@ function App() {
         </Switch>
       </main>
     </BrowserRouter>
-  );
+  )
 }
 
-export default App;
+export default App

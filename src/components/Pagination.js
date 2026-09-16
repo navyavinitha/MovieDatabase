@@ -13,9 +13,9 @@ const Pagination = ({page, totalPages, onPageChange}) => {
       <button
         onClick={() => goTo(page - 1)}
         disabled={page === 1}
-        className="page-btn"
+        className="page-btn page-btn-prev"
       >
-        ← Prev
+        Prev
       </button>
       <span className="page-status">
         Page <strong>{page}</strong> of <strong>{totalPages}</strong>
@@ -23,9 +23,9 @@ const Pagination = ({page, totalPages, onPageChange}) => {
       <button
         onClick={() => goTo(page + 1)}
         disabled={page === totalPages}
-        className="page-btn"
+        className="page-btn page-btn-next"
       >
-        Next →
+        Next
       </button>
     </nav>
   )

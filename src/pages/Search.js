@@ -18,12 +18,15 @@ const Search = () => {
   }, [query])
 
   useEffect(() => {
+    let cancelled = false
+
     if (!query) {
       setStatus('idle')
-      return
+      return () => {
+        cancelled = true
+      }
     }
 
-    let cancelled = false
     setStatus('loading')
 
     searchMovies(decodeURIComponent(query), page)
@@ -52,7 +55,7 @@ const Search = () => {
   return (
     <section className="page">
       <div className="page-header">
-        <h1>Results for "{decodeURIComponent(query || '')}"</h1>
+        <h1>Results for &quot;{decodeURIComponent(query || '')}&quot;</h1>
       </div>
 
       {status === 'loading' && (
@@ -64,13 +67,16 @@ const Search = () => {
 
       {status === 'error' && (
         <div className="state-message state-error">
-          <p>Couldn't load movies: {error}</p>
+          <p>Couldn&apos;t load movies: {error}</p>
         </div>
       )}
 
       {status === 'success' && movies.length === 0 && (
         <div className="state-message">
-          <p>No movies found for "{decodeURIComponent(query || '')}".</p>
+          <p>
+            No movies found for &quot;{decodeURIComponent(query || '')}
+            &quot;.
+          </p>
         </div>
       )}
 

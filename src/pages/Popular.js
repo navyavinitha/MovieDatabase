@@ -1,45 +1,51 @@
 import {useEffect, useState} from 'react'
 import MovieCard from '../components/MovieCard'
+import Pagination from '../components/Pagination'
 import {getPopularMovies} from '../services/api'
 
 const Popular = () => {
   const [movies, setMovies] = useState([])
   const [page, setPage] = useState(1)
-  const [totalPages, setTotalPages] = useState(500)
+  const [totalPages, setTotalPages] = useState(Infinity)
   const [status, setStatus] = useState('loading')
   const [error, setError] = useState(null)
 
   useEffect(() => {
+    let cancelled = false
     setStatus('loading')
 
     getPopularMovies(page)
       .then(data => {
+        if (cancelled) return
         setMovies(data.results || [])
-        setTotalPages(Math.min(data.total_pages || 500, 500))
+        setTotalPages(Math.min(data.total_pages || 1, 500))
         setStatus('success')
       })
       .catch(err => {
+        if (cancelled) return
         setError(err.message)
         setStatus('error')
       })
+
+    return () => {
+      cancelled = true
+    }
   }, [page])
 
-  const handlePrev = () => {
-    if (page > 1) {
-      setPage(prevPage => prevPage - 1)
-      window.scrollTo({top: 0, behavior: 'smooth'})
-    }
+  const handleNext = () => {
+    setPage(prev => Math.min(prev + 1, totalPages))
+    window.scrollTo({top: 0, behavior: 'smooth'})
   }
 
-  const handleNext = () => {
-    setPage(prevPage => prevPage + 1)
+  const handlePrev = () => {
+    setPage(prev => Math.max(prev - 1, 1))
     window.scrollTo({top: 0, behavior: 'smooth'})
   }
 
   return (
     <section className="page">
       <div className="page-header">
-        <p className="page-subtitle">What everyone&apos;s watching right now</p>
+        <p className="page-subtitle">What everyone's watching right now</p>
       </div>
 
       {status === 'loading' && (
@@ -51,41 +57,24 @@ const Popular = () => {
 
       {status === 'error' && (
         <div className="state-message state-error">
-          <p>Couldn&apos;t load movies: {error}</p>
+          <p>Couldn't load movies: {error}</p>
         </div>
       )}
 
       {status === 'success' && (
-        <>
-          <div className="movie-grid">
-            {movies.map(movie => (
-              <MovieCard key={movie.id} movie={movie} />
-            ))}
-          </div>
-
-          <div className="pagination">
-            <button
-              type="button"
-              className="page-btn"
-              onClick={handlePrev}
-              disabled={page === 1}
-            >
-              Prev
-            </button>
-
-            <p className="page-status">{page}</p>
-
-            <button
-              type="button"
-              className="page-btn"
-              onClick={handleNext}
-              disabled={page === totalPages}
-            >
-              Next
-            </button>
-          </div>
-        </>
+        <div className="movie-grid">
+          {movies.map(movie => (
+            <MovieCard key={movie.id} movie={movie} />
+          ))}
+        </div>
       )}
+
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        onPrev={handlePrev}
+        onNext={handleNext}
+      />
     </section>
   )
 }
